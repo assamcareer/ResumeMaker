@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resume Builder</title>
+<link rel="stylesheet" href="resume-builder.css">
+</head>
+<body>
+<!-- Domain-license protection removed as requested. -->
+
+<!-- Resume Builder widget: original HTML, CSS and JavaScript -->
+<div class="cv-2026-wrapper">
+    <div class="cv-header">
+        <div class="cv-logo">📄 CV<span>Maker</span></div>
+        <div class="cv-tagline">Professional Bio-Data &amp; Resume Builder &#8226; v2026 Pro</div>
+    </div>
+
+    <form class="cv-main-body" id="cvForm" onsubmit="event.preventDefault(); downloadResumePDF();">
+        <!-- Personal Details -->
+        <div class="cv-section-box">
+            <div class="cv-section-title">👤 Personal Details</div>
+            <div class="cv-grid">
+                <div class="cv-field">
+                    <label for="cv_name">Full Name *</label>
+                    <input type="text" id="cv_name" placeholder="e.g. Rahul Sharma" class="cv-input" required>
+                </div>
+                <div class="cv-field">
+                    <label for="cv_mobile">Mobile Number *</label>
+                    <input type="tel" id="cv_mobile" placeholder="e.g. +91 9876543210" class="cv-input" required>
+                </div>
+                <div class="cv-field">
+                    <label for="cv_email">Email Address</label>
+                    <input type="email" id="cv_email" placeholder="e.g. rahul@example.com" class="cv-input">
+                </div>
+                <div class="cv-field">
+                    <label for="cv_father">Father's Name</label>
+                    <input type="text" id="cv_father" placeholder="Father's Full Name" class="cv-input">
+                </div>
+                <div class="cv-field">
+                    <label for="cv_dob">Date of Birth</label>
+                    <input type="date" id="cv_dob" class="cv-input">
+                </div>
+                <div class="cv-field">
+                    <label for="cv_gender">Gender</label>
+                    <select id="cv_gender" class="cv-select">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <div class="cv-field">
+                    <label for="cv_category">Category</label>
+                    <select id="cv_category" class="cv-select">
+                        <option value="General">General / UR</option>
+                        <option value="OBC">OBC / MOBC</option>
+                        <option value="SC">SC</option>
+                        <option value="ST">ST</option>
+                        <option value="EWS">EWS</option>
+                    </select>
+                </div>
+                <div class="cv-field">
+                    <label for="cv_lang">Languages Known</label>
+                    <input type="text" id="cv_lang" placeholder="e.g. English, Hindi, Bengali" class="cv-input">
+                </div>
+            </div>
+            <div class="cv-field" style="margin-top: 14px;">
+                <label for="cv_address">Full Communication Address</label>
+                <textarea id="cv_address" placeholder="Vill/Town, P.O., District, State, PIN Code" rows="2" class="cv-textarea"></textarea>
+            </div>
+        </div>
+
+        <!-- Academic Qualifications -->
+        <div class="cv-section-box">
+            <div class="cv-section-title">🎓 Educational Qualifications</div>
+            <div id="edu-list">
+                <div class="cv-card-item">
+                    <input type="text" class="e_name" placeholder="Exam (HSLC / 10th)" aria-label="Exam Name">
+                    <input type="text" class="e_board" placeholder="Board / University" aria-label="Board">
+                    <input type="text" class="e_year" placeholder="Year" aria-label="Passing Year">
+                    <input type="text" class="e_mark" placeholder="% Marks / CGPA" aria-label="Marks">
+                    <button type="button" class="cv-btn-remove" onclick="removeEdu(this)" title="Remove Entry" aria-label="Remove Qualification">&#10005;</button>
+                </div>
+            </div>
+            <button type="button" class="cv-btn-add" onclick="addEdu()">+ Add Qualification</button>
+        </div>
+
+        <!-- Experience & Skills -->
+        <div class="cv-section-box">
+            <div class="cv-section-title">💼 Work Experience / Objective</div>
+            <div class="cv-field">
+                <textarea id="cv_exp" placeholder="e.g. Fresher seeking an entry-level opportunity OR 2 Years Experience as Data Operator at XYZ Company." rows="2" class="cv-textarea"></textarea>
+            </div>
+        </div>
+
+        <!-- Declaration & Sign -->
+        <div class="cv-section-box">
+            <div class="cv-section-title">&#9997;&#65039; Verification &amp; Photo</div>
+            <div class="cv-footer-grid">
+                <div class="cv-photo-upload">
+                    <label for="cv_photo_file">Passport Photo (Optional)</label>
+                    <input type="file" id="cv_photo_file" accept="image/*" onchange="previewPhoto(this)">
+                </div>
+                <div class="cv-field">
+                    <label for="cv_place">Place</label>
+                    <input type="text" id="cv_place" placeholder="City / District" class="cv-input">
+                </div>
+                <div class="cv-field">
+                    <label for="cv_sign_name">Signature Name</label>
+                    <input type="text" id="cv_sign_name" placeholder="Signatory Full Name" class="cv-input">
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="cv-btn-submit" id="downloadBtn">
+            📥 Download/Print Resume (PDF)
+        </button>
+    </form>
+</div>
+
+
+
+<script>
+let cvPhotoData = "";
+
+function previewPhoto(input) {
+    if (input.files && input.files[0]) {
+        const file = input.files[0];
+        if (file.size > 2 * 1024 * 1024) {
+            alert("Kripya 2MB se chhoti image chunein.");
+            input.value = "";
+            return;
+        }
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            cvPhotoData = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function addEdu() {
+    const container = document.getElementById('edu-list');
+    const div = document.createElement('div');
+    div.className = 'cv-card-item';
+    div.innerHTML = 
+        '<input type="text" class="e_name" placeholder="Exam" aria-label="Exam Name">' +
+        '<input type="text" class="e_board" placeholder="Board / University" aria-label="Board">' +
+        '<input type="text" class="e_year" placeholder="Year" aria-label="Passing Year">' +
+        '<input type="text" class="e_mark" placeholder="% Marks" aria-label="Marks">' +
+        '<button type="button" class="cv-btn-remove" onclick="removeEdu(this)" title="Remove Entry" aria-label="Remove Qualification">&#10005;</button>';
+    container.appendChild(div);
+}
+
+function removeEdu(btn) {
+    const item = btn.closest('.cv-card-item');
+    if (document.querySelectorAll('.cv-card-item').length > 1) {
+        item.remove();
+    } else {
+        item.querySelectorAll('input').forEach(function(input) {
+            input.value = '';
+        });
+    }
+}
+
+function formatDob(dateStr) {
+    if (!dateStr) return "";
+    const p = dateStr.split('-');
+    if (p.length === 3) return p[2] + "/" + p[1] + "/" + p[0];
+    return dateStr;
+}
+
+function downloadResumePDF() {
+    const name = document.getElementById('cv_name').value.trim();
+    if (!name) {
+        alert("Pehle apna poora naam likhiye!");
+        document.getElementById('cv_name').focus();
+        return;
+    }
+
+    let eduRows = "";
+    document.querySelectorAll('.cv-card-item').forEach(function(row) {
+        const inputs = row.querySelectorAll('input');
+        const exam = inputs[0].value.trim();
+        const board = inputs[1].value.trim();
+        const year = inputs[2].value.trim();
+        const marks = inputs[3].value.trim();
+
+        if (exam || board || year || marks) {
+            eduRows += '<tr>' +
+                '<td style="text-align:center; padding:7px 10px; border:1px solid #111;">' + (exam || '-') + '</td>' +
+                '<td style="text-align:center; padding:7px 10px; border:1px solid #111;">' + (board || '-') + '</td>' +
+                '<td style="text-align:center; padding:7px 10px; border:1px solid #111;">' + (year || '-') + '</td>' +
+                '<td style="text-align:center; padding:7px 10px; border:1px solid #111;">' + (marks || '-') + '</td>' +
+            '</tr>';
+        }
+    });
+
+    const mobile = document.getElementById('cv_mobile').value.trim();
+    const email = document.getElementById('cv_email').value.trim();
+    const address = document.getElementById('cv_address').value.trim();
+    const father = document.getElementById('cv_father').value.trim();
+    const dob = formatDob(document.getElementById('cv_dob').value);
+    const gender = document.getElementById('cv_gender').value;
+    const category = document.getElementById('cv_category').value;
+    const lang = document.getElementById('cv_lang').value.trim();
+    const exp = document.getElementById('cv_exp').value.trim() || 'Fresher';
+    const place = document.getElementById('cv_place').value.trim();
+    const signName = document.getElementById('cv_sign_name').value.trim() || name;
+
+    const contactParts = [];
+    if (mobile) contactParts.push('<b>Mob:</b> ' + mobile);
+    if (email) contactParts.push('<b>Email:</b> ' + email);
+
+    // Iframe setup
+    let printFrame = document.getElementById('cv-isolated-frame');
+    if (!printFrame) {
+        printFrame = document.createElement('iframe');
+        printFrame.id = 'cv-isolated-frame';
+        printFrame.style.position = 'fixed';
+        printFrame.style.right = '0';
+        printFrame.style.bottom = '0';
+        printFrame.style.width = '0';
+        printFrame.style.height = '0';
+        printFrame.style.border = '0';
+        document.body.appendChild(printFrame);
+    }
+
+    const doc = printFrame.contentWindow.document;
+    doc.open();
+
+    // Isolated Clean Resume Document Assembly
+    let output = '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Resume - ' + name + '</title>';
+    output += '</head><body>';
+
+    // Header Content
+    output += '<div class="header-box">';
+    output += '<div style="flex:1;"><h1>' + name + '</h1>';
+    if (address) {
+        output += '<p style="font-size:13.5px; margin-bottom:3px;">' + address + '</p>';
+    }
+    output += '<p style="font-size:13.5px;">' + contactParts.join(' &nbsp;|&nbsp; ') + '</p></div>';
+    if (cvPhotoData) {
+        output += '<div style="margin-left:20px;"><img src="' + cvPhotoData + '" alt="Photo" style="width:105px; height:125px; border:1px solid #000; object-fit:cover; display:block;"></div>';
+    }
+    output += '</div>';
+
+    // Career Objective
+    output += '<div><div class="section-heading">Career Objective / Experience</div>';
+    output += '<p style="font-size:13.5px; padding-left:4px; text-align:justify;">' + exp + '</p></div>';
+
+    // Academic Qualifications
+    output += '<div style="page-break-inside: avoid;"><div class="section-heading">Academic Qualifications</div>';
+    output += '<table class="academic-table"><thead><tr>';
+    output += '<th>Exam Passed</th><th>Board / Council</th><th>Year</th><th>% Marks / Div</th>';
+    output += '</tr></thead><tbody>';
+    output += (eduRows || '<tr><td colspan="4">No educational details added.</td></tr>');
+    output += '</tbody></table></div>';
+
+    // Personal Profile
+    output += '<div style="page-break-inside: avoid;"><div class="section-heading">Personal Profile</div>';
+    output += '<table class="profile-table">';
+    if (father) output += '<tr><td width="26%"><b>Father\'s Name</b></td><td>: ' + father + '</td></tr>';
+    if (dob) output += '<tr><td><b>Date of Birth</b></td><td>: ' + dob + '</td></tr>';
+    if (gender) output += '<tr><td><b>Gender</b></td><td>: ' + gender + '</td></tr>';
+    if (category) output += '<tr><td><b>Category</b></td><td>: ' + category + '</td></tr>';
+    if (lang) output += '<tr><td><b>Languages Known</b></td><td>: ' + lang + '</td></tr>';
+    output += '</table></div>';
+
+    // Declaration
+    output += '<div class="declaration"><p><b>Declaration:</b> I hereby declare that all the statements made in this resume are true, complete, and correct to the best of my knowledge and belief.</p></div>';
+
+    // Signature Area
+    output += '<div class="footer-sig"><div>';
+    if (place) output += 'Place: ' + place + '<br>';
+    output += 'Date: ' + new Date().toLocaleDateString('en-GB') + '</div>';
+    output += '<div style="text-align:center;"><div style="min-width:180px; border-top:1px dashed #000; margin-bottom:5px;"></div><span>Signature</span><br><b style="text-transform:uppercase;">(' + signName + ')</b></div>';
+    output += '</div>';
+
+    output += '
+<script src="resume-builder.js" defer></script>
+</body>
+</html>
