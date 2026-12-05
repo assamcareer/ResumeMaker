@@ -1,0 +1,210 @@
+:root {
+    --cv-primary: #2563eb;
+    --cv-primary-dark: #1d4ed8;
+    --cv-header-bg: #0f172a;
+    --cv-accent: #38bdf8;
+    --cv-surface: #ffffff;
+    --cv-bg: #f8fafc;
+    --cv-border: #e2e8f0;
+    --cv-text-main: #0f172a;
+    --cv-text-muted: #64748b;
+}
+
+.cv-2026-wrapper {
+    display: block;
+    width: 100%;
+    margin: 16px auto;
+    background: var(--cv-surface);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+    box-sizing: border-box;
+    contain: content;
+}
+
+.cv-2026-wrapper *,
+.cv-2026-wrapper *::before,
+.cv-2026-wrapper *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* Header */
+.cv-header {
+    background: var(--cv-header-bg);
+    padding: 22px;
+    text-align: center;
+    color: #fff;
+}
+.cv-logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+.cv-logo span {
+    color: var(--cv-accent);
+}
+.cv-tagline {
+    font-size: 12px;
+    color: #94a3b8;
+    margin-top: 4px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* Form Styling */
+.cv-main-body {
+    padding: 22px;
+    background: var(--cv-bg);
+}
+.cv-section-box {
+    background: var(--cv-surface);
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid var(--cv-border);
+}
+.cv-section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--cv-text-main);
+    margin-bottom: 16px;
+    display: inline-block;
+    border-bottom: 2px solid var(--cv-primary);
+    padding-bottom: 4px;
+}
+
+.cv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+}
+.cv-field label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--cv-text-muted);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.cv-input, .cv-select, .cv-textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid var(--cv-border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--cv-text-main);
+    background: #fdfdfd;
+    outline: none;
+    transition: border-color 0.18s, box-shadow 0.18s;
+}
+.cv-input:focus, .cv-select:focus, .cv-textarea:focus {
+    border-color: var(--cv-primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    background: #fff;
+}
+.cv-textarea {
+    resize: vertical;
+    min-height: 52px;
+}
+
+/* Educational Card Items */
+.cv-card-item {
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr 1fr 38px;
+    gap: 10px;
+    margin-bottom: 10px;
+    align-items: center;
+}
+.cv-card-item input {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1.5px solid var(--cv-border);
+    border-radius: 8px;
+    font-size: 13.5px;
+    background: #fdfdfd;
+}
+.cv-card-item input:focus {
+    border-color: var(--cv-primary);
+    outline: none;
+}
+.cv-btn-remove {
+    height: 38px;
+    width: 38px;
+    background: #fee2e2;
+    color: #dc2626;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.cv-btn-remove:hover {
+    background: #fecaca;
+}
+.cv-btn-add {
+    background: #eff6ff;
+    color: var(--cv-primary);
+    border: 1.5px dashed #bfdbfe;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.18s;
+}
+.cv-btn-add:hover {
+    background: #dbeafe;
+}
+
+/* Footer Section */
+.cv-footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 14px;
+}
+.cv-photo-upload input[type="file"] {
+    width: 100%;
+    padding: 6px;
+    font-size: 12px;
+    border: 1.5px dashed var(--cv-border);
+    border-radius: 8px;
+    background: #fdfdfd;
+}
+
+/* Submit Action Button */
+.cv-btn-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: #fff;
+    border: none;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 800;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px -4px rgba(16, 185, 129, 0.4);
+    transition: transform 0.15s ease, opacity 0.15s ease;
+}
+.cv-btn-submit:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+.cv-btn-submit:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+    .cv-main-body { padding: 14px; }
+    .cv-card-item { grid-template-columns: 1fr 1fr; }
+    .cv-btn-remove { grid-column: span 2; width: 100%; }
+    .cv-footer-grid { grid-template-columns: 1fr; }
+}
