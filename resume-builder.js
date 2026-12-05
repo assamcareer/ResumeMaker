@@ -4,7 +4,7 @@ function previewPhoto(input) {
     if (input.files && input.files[0]) {
         const file = input.files[0];
         if (file.size > 2 * 1024 * 1024) {
-            alert("Kripya 2MB se chhoti image chunein.");
+            alert("The image should be less than 2MB.");
             input.value = "";
             return;
         }
